@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流放之路2：降临 · 全流程开荒等级路线（第一幕 → 异界）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0f17;
+    color: #e6e8f0;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    padding: 32px 28px 70px;
+  }
+  .title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  h1 { color: #ffffff; font-size: 32px; font-weight: 800; letter-spacing: 1px; }
+  .subtitle { color: #9aa2c0; font-size: 14px; }
+
+  .note {
+    background: #171a28; border-left: 4px solid #8b5cf6; border-radius: 8px;
+    padding: 12px 16px; font-size: 13px; color: #c3c9dd; margin-bottom: 22px; line-height: 1.7;
+  }
+
+  /* 顶部等级总览条 */
+  .timeline { display: flex; gap: 6px; margin-bottom: 26px; flex-wrap: wrap; }
+  .seg {
+    flex: 1 1 150px; min-width: 140px; border-radius: 8px; padding: 10px 12px;
+    background: linear-gradient(160deg,#241b3d,#151725); border: 1px solid #3b2f5c;
+  }
+  .seg b { display: block; color: #c9b8ff; font-size: 13px; margin-bottom: 4px; }
+  .seg span { color: #f5f3ff; font-size: 18px; font-weight: 700; }
+  .seg em { display: block; font-style: normal; color: #9aa2c0; font-size: 11px; margin-top: 4px; }
+
+  section { margin-bottom: 34px; }
+  .act-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid #2b3050; }
+  .act-head h2 { color: #ffffff; font-size: 22px; font-weight: 800; }
+  .act-head .range { color: #c9b8ff; font-size: 13px; font-weight: 700; background:#241b3d;
+    border:1px solid #4c3a76; padding: 3px 10px; border-radius: 20px; }
+  .act-head .theme { color: #9aa2c0; font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: #161a29; border: 1px solid #2b3050; border-radius: 10px; padding: 14px 16px;
+    position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #8b5cf6; }
+  .card.town::before { background: #22c55e; }
+  .card.optional::before { background: #f59e0b; }
+  .card.endgame::before { background: #ec4899; }
+
+  .row1 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .num { color: #b9a3ff; font-weight: 800; font-size: 14px; font-family: Consolas, monospace; }
+  .name { color: #ffffff; font-weight: 700; font-size: 15px; }
+  .en { color: #9aa2c0; font-size: 11px; font-family: Consolas, monospace; }
+  .lvl {
+    margin-left: auto; font-size: 12px; font-weight: 700; color: #ffbcbc;
+    background: #2a1622; border: 1px solid #5c2b3c; border-radius: 6px; padding: 2px 8px; white-space: nowrap;
+  }
+  .card.town .lvl { color: #9df0bd; background:#12271b; border-color:#2f6b45; }
+
+  .points { list-style: none; margin: 6px 0 8px; }
+  .points li { font-size: 13px; color: #ccd2e4; line-height: 1.65; padding-left: 14px; position: relative; }
+  .points li::before { content: "▸"; position: absolute; left: 0; color: #a78bfa; }
+
+  .loot { font-size: 12px; color: #a8b0c8; line-height: 1.6; border-top: 1px dashed #39406a; padding-top: 7px; }
+  .loot b { color: #c9b8ff; }
+
+  .tips { background:#12151f; border:1px solid #2b3050; border-radius:10px; padding:16px 18px; }
+  .tips h3 { color:#c9b8ff; font-size:16px; margin-bottom:10px; }
+  .tips ul { list-style: none; }
+  .tips li { font-size:13px; color:#ccd2e4; line-height:1.8; padding-left:16px; position:relative; }
+  .tips li::before { content:"●"; position:absolute; left:0; color:#a78bfa; font-size:10px; top:6px; }
+  .src { margin-top:20px; font-size:11px; color:#9aa2c0; }
+  .src a { color:#b9a3ff; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="title">
+  <h1>流放之路2：降临 · 开荒等级路线</h1>
+  <div class="subtitle">第一幕 → 第六幕 → 异界（Atlas）全流程示意图</div>
+</div>
+
+<div class="note">
+  说明：徽章含义——「怪 X」＝该区域怪物等级（即打这块区域时的建议到达等级）；「章末 X」＝城镇卡片专用，指<b>打通本章时的典型等级</b>，不是到达该城镇所需等级；「建议 X」＝终局阶段建议等级。
+  区域名称以国际服 Wiki 中文译名为准，<b>国服客户端译名可能不同</b>，请以游戏内世界地图提示为准。
+  等级为开荒参考值：路线清怪约在此等级，若做支线／秘境／符文猎手会更高 2～4 级。
+</div>
+
+<div class="timeline">
+  <div class="seg"><b>第一章 克里费尔 / 欧甘</b><span>1 – 15</span><em>森林 · 庄园 · 疯狼</em></div>
+  <div class="seg"><b>第二章 瓦斯提里沙漠</b><span>16 – 32</span><em>商队 · 巨像 · 亚曼拉</em></div>
+  <div class="seg"><b>第三章 瓦尔雨林</b><span>33 – 45</span><em>机械迷城 · 多里亚尼</em></div>
+  <div class="seg"><b>第四章 卡鲁群岛</b><span>46 – 53</span><em>非线性 · 酋长塔瓦凯</em></div>
+  <div class="seg"><b>第五章 奥瑞亚</b><span>54 – 63</span><em>暮光会 · 救世主</em></div>
+  <div class="seg"><b>第六章 梦域 / 巨兽</b><span>64 – 70</span><em>三梦境 · The Beast</em></div>
+  <div class="seg"><b>异界（终局）</b><span>70+</span><em>阶级地图 · 图谱点</em></div>
+</div>
+
+<!-- ============ ACT 1 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第一章 · 欧甘的森林</h2>
+    <div class="range">Lv 1 – 15</div>
+    <div class="theme">城镇：克里费尔营地 · 章节首领：吉恩诺伯爵（腐败恶狼）</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row1"><span class="num">1.1</span><span class="name">污流河畔</span><span class="en">The Riverbank</span><span class="lvl">怪 1</span></div>
+      <ul class="points"><li>开场只给基础技能，别停太久，直穿即可</li><li>顺手清掉「浮肿的伐木工」拿首颗宝石</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「抵达克里费尔」未切割技能宝石（1级）· 主线「裂隙之中」100 金币 + 未切割辅助宝石（iLv4）· 区域与「浮肿的伐木工」仅普通掉落</div>
+    </div>
+    <div class="card town">
+      <div class="row1"><span class="num">1.2</span><span class="name">克里费尔营地</span><span class="en">Clearfell Encampment</span><span class="lvl">章末 15</span></div>
+      <ul class="points"><li>第一个城镇：接「四野皆危」「寻找熔炉」</li><li>熔炉工作台＝后续所有工艺起点，务必解锁</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>本章领奖汇总：未切割技能宝石（1级）· 未切割辅助宝石 + 100 金币 · 符文钉子 · 次级沙漠符文 · 专精之书（2 天赋点 + 2 洗点）· 维金 ×30 解锁维金锻砧 · 红玉咒符（iLv11）· 城镇本身仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.3</span><span class="name">克里费尔 / 泥穴</span><span class="en">Clearfell / Mud Burrow</span><span class="lvl">怪 3</span></div>
+      <ul class="points"><li>支线「四野皆危」→ 击败暴噬虫，别跳过</li><li>贝拉（毁面首领）会强化为精英，注意眩晕门槛</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「四野皆危」100 金币 + 未切割辅助宝石（iLv4）· 毁面首领贝拉：冬狼之首＝冰霜抗性 +10%（永久）· 神秘营地宝箱 · 泥穴仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.4</span><span class="name">韧木森林</span><span class="en">The Grelwood</span><span class="lvl">怪 4</span></div>
+      <ul class="points"><li>主线「黑暗中的秘密」；灵魂之树＝免费天赋点</li><li>女巫小屋、阿莉格涅（稀有）都值得打</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「黑暗中的秘密」符文钉子（营地锻造）· 兴趣点：灵魂之树、女巫小屋／阿莉格涅、Dead Courier · 「异生荆棘」仅普通掉落</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">1.5</span><span class="name">失落陵寝</span><span class="en">Lost Catacombs</span><span class="lvl">怪 12</span></div>
+      <ul class="points"><li>远征（星辉之仪）首次出现：挖维金、引爆顺序别错</li><li>等级跨度大（12），开荒期可绕</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「符文探求者」本章段：维金 ×30 → 解锁维金锻砧工艺台（注意第 4 章同任务为维金 ×300）· 远征「星辉之仪」装备箱 · 4 只头目仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.6</span><span class="name">红谷 → 阴森网道</span><span class="en">Red Vale / Grim Tangle</span><span class="lvl">怪 6</span></div>
+      <ul class="points"><li>锈污之王＝第一个「有机制」的首领，练闪避（Roll）</li><li>破败符文石 → 「空白符文」支线（次级沙漠符文）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「黑暗中的秘密」在此取得锈蚀尖碑 + 力量符文 → 换符文钉子 · 支线「空白符文」次级沙漠符文（石阵可选冰川／风暴／钢铁）· Tarnished Skeletons 骸骨盟友助战 · 支线「不祥雕像」红玉咒符（iLv11）· 两位 Boss 仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.7</span><span class="name">永恒园林 → 执政官地宫 / 伴侣寝宫</span><span class="en">Cemetery / Mausoleum / Tomb</span><span class="lvl">怪 8</span></div>
+      <ul class="points"><li>主线「石中哀泣」：两处都要打才拿钥匙</li><li>血之祭（Rite of Blood）为可选精英房</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「石中哀泣」未切割辅助宝石（iLv8）· 骑士之墓 → 骑士之剑（Knight's Sword）· 被遗忘的财富密室宝箱 + 血祭仪式（Rite of Blood）· 森严宝库宝箱 · 三位 Boss 仅普通掉落</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">1.8</span><span class="name">猎场 → 茂棘深林</span><span class="en">Hunting Grounds / Freythorn</span><span class="lvl">怪 11</span></div>
+      <ul class="points"><li>悬铃巨鸦＝<b>2 点武器组天赋点</b>，优先打</li><li>驱灵祭坛（Ritual）第一次出现，攒层数再交</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>悬铃巨鸦＝专精之书，2 点武器组天赋点 · 迷雾之王＝宝石盛放徽记，精魂上限 +30（永久）· 支线「不祥雕像」红玉咒符（iLv11，亦可蓝玉／黄玉）· 驱灵祭坛 / 树精法阵 / 荒野符文石</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.9</span><span class="name">欧甘农地 → 欧甘村庄</span><span class="en">Ogham Farmlands / Village</span><span class="lvl">怪 13</span></div>
+      <ul class="points"><li>「丢失的鲁特琴」＝专精之书 + 2 天赋点 + 2 点洗点，必做</li><li>蓝礼的工坊（第二工艺台）· 惩罚者首领</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「丢失的鲁特琴」专精之书 + 2 天赋点 + 2 洗点 · 支线「寻找熔炉」解锁分解台（蓝礼工坊／铁匠之箱）· 支线「空白符文」赤裸符文石 → 次级符文 · 农田怪圈 / The Winter Henge · 两位 Boss 仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">1.10</span><span class="name">庄园城壁 → 欧甘庄园</span><span class="en">Manor Ramparts / Ogham Manor</span><span class="lvl">怪 15</span></div>
+      <ul class="points"><li>先清烛火雕像（活化者，毁面）再打章节首领</li><li>吉恩诺伯爵＝第一章 Boss，二阶段变狼，靠闪避躲扑击</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「欧甘的疯狼」未切割辅助宝石（iLv15）· 烛火雕像（活化者）＝烛火精华，生命上限 +20（永久）· 城壁目标「惩戒绳台」· 章节首领吉恩诺伯爵无额外固定奖励（wiki 未列通关宝箱）</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">1.11</span><span class="name">盘根幽穴 / 深红墓地 / 欧甘监牢</span><span class="en">Root Hollow / Crimson Cemetery / Ogham Prison</span><span class="lvl">怪 15</span></div>
+      <ul class="points"><li>「血之锻造」＝解锁<b>重铸台</b>，赤红铜是本章工艺通货</li><li>普罗斯彼罗的提议给 3 枚金币（iLv22），别漏</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「血之锻造」赤红铜（Crimson Copper）+ 钙石法杖（iLv8）→ 解锁重铸台（Reforging Bench）· 主线「战争的召唤」赤红铜 + 赤红皮革 · 主线「普罗斯彼罗的提议」普罗斯彼罗金币 ×3（iLv22）· 深红墓地宝库与盘根幽穴仅普通掉落</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 2 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第二章 · 瓦斯提里沙漠</h2>
+    <div class="range">Lv 16 – 32</div>
+    <div class="theme">城镇：阿杜拉的商队 · 章节首领：亚曼拉（厌恶之躯 / 无畏战车）</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row1"><span class="num">2.1</span><span class="name">瓦斯提里外沿</span><span class="en">Vastiri Outskirts</span><span class="lvl">怪 16</span></div>
+      <ul class="points"><li>进入沙漠后怪跳级：先换一轮黄装再推</li><li>摧寨魔（可选首领）就在入口附近</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「勇者可得」200 金币 + 未切割技能宝石（5级）· 摧寨魔 / 朽烂巨怪仅普通掉落</div>
+    </div>
+    <div class="card town">
+      <div class="row1"><span class="num">2.2</span><span class="name">阿杜拉的商队</span><span class="en">The Ardura Caravan</span><span class="lvl">章末 32</span></div>
+      <ul class="points"><li>接「七水之城 / 拯救遗物 / 宝石冠冕」三条荒漠任务</li><li>战争征服者与吸血鬼线 NPC 都在此</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>本章领奖汇总：「七水之城 / 拯救遗物 / 宝石冠冕」各 400 金币 + 未切割辅助宝石（iLv20–21）· 支线「传统的重负」专精之书 + 2 天赋点 + 2 洗点 · 瓦斯提里号角任务线 · 城镇本身仅普通掉落</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">2.3</span><span class="name">叛徒小径</span><span class="en">Traitors Passage</span><span class="lvl">怪 19</span></div>
+      <ul class="points"><li>贝尔巴拉（圣所型首领）＝重要任务线「大权在握」</li><li>洪钟之箱为固定宝箱房</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>仅普通掉落（wiki 无固定奖励行）· 目标：叛徒贝尔巴拉（毁面首领）· 撼地傀儡 · 洪钟之箱固定宝箱房</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.4</span><span class="name">哈拉尼之门</span><span class="en">The Halani Gates</span><span class="lvl">怪 20</span></div>
+      <ul class="points"><li>亚曼拉，复生之王＝第二章中场 Boss，注意沙暴与召唤</li><li>前沿营帐（稀有）别漏</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>仅普通掉落（wiki 无固定奖励行）· 前沿营帐（稀有 / 毁面首领）· Boss 亚曼拉·复生之王 · 此处进入「丝克玛试炼」与通往深渊之路</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.5</span><span class="name">克斯 → 失落之城 → 掩埋的殿堂</span><span class="en">Keth / Lost City / Buried Shrines</span><span class="lvl">怪 23</span></div>
+      <ul class="points"><li>卡芭菈（狂蟒女王）＝<b>2 武器组天赋点</b></li><li>「七水之城」目标；浮现之臂为符文阵</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「七水之城」400 金币 + 未切割辅助宝石（iLv20）· 狂蟒女王卡芭菈＝2 点武器组天赋点 · 浮现之臂＝大地印记符文阵 · 荒废的殿堂宝箱 · 掩埋的殿堂 Boss 阿扎瑞安</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.6</span><span class="name">长毛象荒原 → 遗迹深坑</span><span class="en">Mastodon Badlands / Bone Pits</span><span class="lvl">怪 22</span></div>
+      <ul class="points"><li>「拯救遗物」目标，伊科巴（先古战驹）有冲撞机制</li><li>此区有<b>深渊（Abyss）</b>裂缝，可练深渊怪</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「拯救遗物」400 金币 + 未切割辅助宝石（iLv20）· 任务物品长毛象獠牙 · 留存见证者＝头颅符文 · 白岩雕像宝箱 · 深渊裂缝箱</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.7</span><span class="name">巨人之谷 → 巨人石窟</span><span class="en">Valley / Grotto of the Titans</span><span class="lvl">怪 22</span></div>
+      <ul class="points"><li>「宝石冠冕」目标；扎尔马拉斯（神威巨像）＝大型机制 Boss</li><li>精华（Essence）出现，留到高阶地图再刷</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「宝石冠冕」400 金币 + 未切割辅助宝石（iLv21）· 扎尔马拉斯掉落火焰红玉（The Flame Ruby）· 浮雕纹饰祭坛永久增益：咒符充能 +30% 或 咒符持续 +30% · 泰坦的珍宝 / 泰坦之陨 · 精华</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">2.8</span><span class="name">丝克玛试炼</span><span class="en">Trial of the Sekhemas</span><span class="lvl">怪 22</span></div>
+      <ul class="points"><li>第二章<b>升华试炼</b>：要定升华职业必做</li><li>可反复刷魂核换升华点，开荒期做 1 次即可</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>重要任务「大权在握」壶瓮遗物（iLv22）+ 贝尔巴拉硬币（Balbalas Barya）· 通过试炼获得升华点数（wiki 未给具体点数）· 试炼内多个恩赐选择点</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.9</span><span class="name">莫丹采石场 → 莫丹矿场</span><span class="en">Mawdun Quarry / Mine</span><span class="lvl">怪 18</span></div>
+      <ul class="points"><li>要求等级低，适合提前补装备</li><li>鲁贾（恐怖工程师）掉落不错</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>仅普通掉落（「征召入伍」任务页无奖励行）· 工匠的器具 · 法里顿战争储备宝箱 · 稀有怪「惩罚者拉希达」· 矿场圣符与精华</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.10</span><span class="name">德莎尔 → 怀念之阶 → 德莎尔高塔</span><span class="en">Deshar / Path of Mourning / Spires</span><span class="lvl">怪 30</span></div>
+      <ul class="points"><li>「传统的重负」支线＝专精之书 + 2 天赋点 + 2 洗点</li><li>托古尔（污染者）为高塔首领，注意闪电地面</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「传统的重负」专精之书 + 2 天赋点 + 2 洗点 · 兴趣点「最后的书信」＝2 点武器组天赋点 · 守护之手 → 瓦斯提里号角（The Horn of the Vastiri）· 警戒的双子 / 被遗忘的躯壳宝箱 · 高塔 Boss 格鲁坎的姐妹</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">2.11</span><span class="name">无畏战车</span><span class="en">Dreadnought</span><span class="lvl">怪 31</span></div>
+      <ul class="points"><li>章节 Boss 亚曼拉·厌恶之躯：多阶段 + 场地破坏</li><li>打完直接进第三章</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>仅普通掉落（wiki 无固定奖励行）· 章节 Boss 亚曼拉·厌恶之躯，可额外出现 1 名毁面首领 · 通关进入第三章</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">2.12</span><span class="name">灵魂之井 / 巨人之颅 / 干旱蓄水池</span><span class="en">Well of Souls / Skull of Titan / Arid Reservoir</span><span class="lvl">怪 28</span></div>
+      <ul class="points"><li>深渊任务线起点；巨人之颅有远征军械库</li><li>阿兹马迪（法里顿王子）为隐藏首领</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「灵魂之井」完成＝解锁渎灵词缀（Desecrated Modifiers，wiki 未列物品奖励）· 巨人之颅远征「远古军械库」：沃拉娜锻造的荣耀渎神之刃 · 干旱蓄水池 Boss 阿兹马迪（法里顿王子 / 法里顿穿刺者）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 3 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第三章 · 瓦尔雨林</h2>
+    <div class="range">Lv 33 – 45</div>
+    <div class="theme">城镇：金字塔营地 · 章节首领：多里亚尼，皇家奇术师</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row1"><span class="num">3.1</span><span class="name">飞沙沼泽</span><span class="en">Sandswept Marsh</span><span class="lvl">怪 33</span></div>
+      <ul class="points"><li>第三章起始城镇；根生污泥（可选，产 9 级宝石）</li><li>奥洛克篝火＝低等工匠石；绞刑树＝魔法戒指</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「瓦尔之遗」引路石（1阶）· 可选头目根生污泥＝未切割技能宝石（9级）· 奥洛克篝火＝低等工匠石 · 绞刑树＝魔法品质戒指 · 污泥之魔 / 血匪女皇仅普通掉落</div>
+    </div>
+    <div class="card town">
+      <div class="row1"><span class="num">3.2</span><span class="name">金字塔营地</span><span class="en">Ziggurat Encampment</span><span class="lvl">章末 44</span></div>
+      <ul class="points"><li>阿尔瓦（瓦尔灯塔线）· 奥斯瓦尔德 · 塞尔维（祛魔换碎片）</li><li>塞尔维的「当地知识」可听区域语音，找隐藏点很方便</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>城镇本身无固定任务奖励（引路石来自「瓦尔之遗」通关）· 兜帽密师免费鉴定 + 金币重置天赋 · 塞尔维祛魔换蜕变石 / 富豪石碎片 · 奥斯瓦尔德金币收购金像（Idols）</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.3</span><span class="name">丛林废墟 + 蛇毒地窟</span><span class="en">Jungle Ruins / Venom Crypts</span><span class="lvl">怪 35</span></div>
+      <ul class="points"><li>蛇毒地窟＝<b>永久增益三选一</b>（晕眩门槛 / 异常门槛 / 魔力回复），之后不可更改</li><li>威猛银拳＝2 武器组天赋点；丛林石碑＝稀有腰带</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「蠕动与逝去」岩石之蛇毒饮剂＝永久三选一（+25% 晕眩门槛 / +30% 元素异常门槛 / +25% 魔力回复）+ 巧匠石 · 威猛银拳＝2 点武器组天赋点 · 丛林石碑＝1 条未鉴定稀有腰带 · 困厄营地商贩 + 稀有掉落箱</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.4</span><span class="name">滋孽荒原 → 幻缈湿地</span><span class="en">Infested Barrens / Chimeral Wetlands</span><span class="lvl">怪 36</span></div>
+      <ul class="points"><li>奇美拉赛克鲁西安＝本章最难机制 Boss 之一（三元素 + 混沌）</li><li>拿到「幻缈贪婪战书」→ 解锁混沌试炼</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>击败奇美拉赛克鲁西安取得幻缈贪婪战书（开启混沌试炼的钥匙）· 被清洗的营地＝1 件稀有掉落 · 剧毒花群＝稀有怪掉魔法品质护符 · 驱灵仪式（wiki 未列固定奖励）</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">3.5</span><span class="name">混沌大殿 / 混沌试炼</span><span class="en">Temple / Trial of Chaos</span><span class="lvl">怪 38</span></div>
+      <ul class="points"><li>第三章<b>升华试炼</b>，开荒建议先补等级再来</li><li>试炼使者 + 三只主题首领</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>完成试炼者挑战＝<b>2 点升华点数</b> · 入场需刻写贪婪战书（幻缈贪婪战书或混沌雕像提供）· 乌索玛尔 / 切扎 / 巴赫拉克与试炼使者仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.6</span><span class="name">佳华尼的机械迷城 → 密殿</span><span class="en">Jiquanis Machinarium / Sanctum</span><span class="lvl">怪 38</span></div>
+      <ul class="points"><li>解谜：小灵核 → 中灵核 ×2 → 大灵核，顺序别乱</li><li>遗世的黑颚掉落<b>烈焰之核＝永久 +10% 火焰抗性</b>，强烈建议</li><li>污染祭坛可腐化装备（低阶别喂重要底材）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>遗世的黑颚＝烈焰之核，永久 +10% 火焰抗性 · 小灵核 ×4 → 中灵核 ×2 → 大灵核（开启马特兰水道）· 帕夸特的机关＝污染 / 腐化祭坛随机改造物品</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.7</span><span class="name">马特兰水道 → 淹没之城</span><span class="en">Matlan Waterways / Drowned City</span><span class="lvl">怪 40</span></div>
+      <ul class="points"><li>需大灵核抽水后进入；运河拉杆＝区域捷径</li><li>纳拉格的小屋（稀有）· 坟冢遗珍箱</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「瓦尔之遗」拉运河拉杆排水 → 回营地与阿尔瓦对话开启淹没之城 · 纳拉格的小屋＝稀有武器 · 地下金库＝金币与战利品 · 坟冢遗珍 / 瓦尔灯塔 / 三位 Boss 仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.8</span><span class="name">阿扎卡泥沼 / 科佩克之殿</span><span class="en">Azak Bog / Temple of Kopec</span><span class="lvl">怪 42</span></div>
+      <ul class="points"><li>「部族之恨」支线：击败沼泽老妪换融冰咒符（药剂 / 精神药剂强化）</li><li>科佩克之殿为可选高难房（烈阳先师）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「部族之恨」融冰咒符（融冰 / 止血 / 解毒 / 灭火 / 接地五选一）· 沼泽老妪掉落 Gembloom Skull＝+30 精神 + 未切割精神宝石（10级）· 火焰皮肤仪式＝临时大幅提高火焰抗性 · 科佩克之殿无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.9</span><span class="name">熔火宝库 → 污秽巅峰</span><span class="en">Molten Vault / Apex of Filth</span><span class="lvl">怪 41</span></div>
+      <ul class="points"><li>「乌扎尔的宝藏」支线＝1000 金 + 11 级未切割宝石 + 巧匠石</li><li>锻造大师梅克图尔掉落优质武器底材</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「乌扎尔的宝藏」1000 金币 + 未切割技能宝石（11级）+ 巧匠石 · 锻造大师梅克图尔＝额外 10 级技能宝石 + 卡马萨之锤（交奥斯瓦尔德）· 污秽女王＝神殿之门神像（开科佩克之殿）· 大锅看守者＝红绿蓝蘑菇换生命瓶 / 魔力瓶</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.10</span><span class="name">乌扎尔 → 阿戈拉特</span><span class="en">Utzaal / Aggorat</span><span class="lvl">怪 44</span></div>
+      <ul class="points"><li>生命的奉献＝<b>2 武器组天赋点</b>；奇珍异宝为高价值宝箱</li><li>瓦尔巨人密集，注意物理爆发与格挡怪</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>混沌雕像＝1 份刻写贪婪战书 · 祭祀台（放入祭祀之心 → 拾祭祀匕首刺下）＝2 点武器组天赋点 · 奇珍异宝＝金像，卖奥斯瓦尔德换金币 · 娜帕齐居室＝金币与宝箱 · 三位瓦尔首领仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">3.11</span><span class="name">暗胧殿堂</span><span class="en">The Black Chambers</span><span class="lvl">怪 45</span></div>
+      <ul class="points"><li>章节 Boss 多里亚尼（皇家奇术师）+ 多里亚尼的杰作</li><li>飞升系怪物＝本章伤害天花板，先确认抗性 75%</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「瓦尔之遗」通关＝引路石（1阶）+ 开启<b>残酷难度（Cruel）</b>传送门 · 多里亚尼与其造物「多里亚尼的杰作」仅普通掉落（wiki 无固定奖励）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 4 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第四章 · 卡鲁群岛（非线性）</h2>
+    <div class="range">Lv 46 – 53</div>
+    <div class="theme">城镇：君锋镇 · 章节首领：塔瓦凯，图克哈玛酋长 · 岛屿顺序自由</div>
+  </div>
+  <div class="grid">
+    <div class="card town">
+      <div class="row1"><span class="num">4.1</span><span class="name">君锋镇</span><span class="en">Kingsmarch</span><span class="lvl">章末 53</span></div>
+      <ul class="points"><li>安吉 NPC＝<b>解锁交易所 / 藏身处切换 / 通货兑换</b>，第一时间对话</li><li>与卡努、马克鲁对话后租船，坐船选岛＝本章核心机制</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「搜寻」租船许可证（Boat Charter）· 支线「恶意夺权」解锁海岸藏身处（Shoreline Hideout）· 罗格祛魔换蜕变石 / 富豪石碎片 · 安吉通货兑换 · 城镇本身无固定掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.2</span><span class="name">亲眷岛 → 熔火院落</span><span class="en">Isle of Kin / Volcanic Warrens</span><span class="lvl">怪 47</span></div>
+      <ul class="points"><li>盲眼凶兽＝2 武器组天赋点；建议作为首站</li><li>克鲁托格死后解锁新岛「辛格拉之眼」</li><li>收集撕碎的地图碎片（共 4）补全符文猎手组合</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「盲眼凶兽」亚硫酸药剂 + 未切割技能宝石（12级）· 兽栏稀有野兽＝未切割辅助宝石（4级）· 化石岩层＝低等工匠石 · 无皮水手＝划破的地图碎片 · 亚硫酸盐注入（区内临时增益）· 盲眼凶兽＝2 点武器组天赋点</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.3</span><span class="name">落锚湾 → 旅途终点</span><span class="en">Kedge Bay / Journeys End</span><span class="lvl">怪 47</span></div>
+      <ul class="points"><li>哈特林船长 → 芙蕾雅变身<b>具象恐惧昂尼弗比亚</b>（隐藏强 Boss）</li><li>魔痕尖塔＝区域内持续增益（移速 / 抗性 / 伤害）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「黑雾弥漫」迷雾之书 + 7500 金币 + 未切割技能宝石（13级，击败昂尼弗比亚后向图金领取）· 交付得维金长钉，可搜刮维金 · 废船秘密宝箱必掉低等工匠石 · 亡者之箱＝第二片划破的地图碎片</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.4</span><span class="name">废弃监牢 → 遗世监禁</span><span class="en">Abandoned Prison / Solitary Confinement</span><span class="lvl">怪 47</span></div>
+      <ul class="points"><li>正义女神＝<b>药剂生命 +30% 或魔力 +30%</b>（可随时重选，无压力）</li><li>囚徒 Boss 会周期性回血，需打断</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「废弃监牢」琥珀项链（iLv45，可选翠玉 / 海玉项链）+ 未切割技能宝石（12级）· 正义女神永久增益（需教堂钥匙）· 军械库秘境宝箱 · 被遗忘的牢笼 · 首领「囚徒」仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.5</span><span class="name">百舌岛 → 瓦卡帕努岛</span><span class="en">Shrike Island / Whakapanu</span><span class="lvl">怪 46</span></div>
+      <ul class="points"><li>天空灾星、巨白鲨（可选升级型 Boss）都在此</li><li>两岛各含地图碎片，凑齐 4 张去掠夺者之角</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「百舌岛」红玉戒指（iLv45，可选蓝玉 / 黄玉 / 紫晶）+ 技能宝石（12级）· 支线「瓦卡帕努岛」技能宝石（12级）· 支线「海妖珍珠」珠光项链（iLv46）· 击败巨白鲨＝全局护甲 / 闪避 / 能量护盾 +30% · 撕碎的地图＝磨损 / 破旧地图碎片</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.6</span><span class="name">亡者之境 → 命运试炼</span><span class="en">Halls of the Dead / Trial of Ancestors</span><span class="lvl">怪 51</span></div>
+      <ul class="points"><li>白之雅玛＝<b>2 武器组天赋点</b> + 先祖文身（永久属性）</li><li>命运试炼＝第四章<b>升华试炼</b>，wiki 记录的奖励只有辛格拉文身</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「命运试炼」奖励＝辛格拉的文身（Tattoo of Hinekora）· 白之雅玛＝2 点武器组天赋点 · 先祖文身＝额外属性与抗性加成 · 流程需两次取银币交付娜瓦莉；wiki 未列文身以外的物品奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.7</span><span class="name">阿拉斯塔（法师店）/ 纳卡努（铁匠铺）</span><span class="en">Arastas / Ngakanu</span><span class="lvl">怪 53</span></div>
+      <ul class="points"><li>仆从马里乌斯开<b>法师商店</b>、鲁哈基开<b>铁匠铺</b>：本章买装备主产地</li><li>塔赫亚 / 塔萨里奥 / 努葛玛呼的考验＝<b>力量 / 敏捷 / 智慧文身</b></li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「部落医术」岗姆的训诫＝永久 +30% 全局护甲 / 闪避 / 能量护盾（可选拉其塔的训诫）· 与鲁哈基对话开启铁匠铺、与仆从马里乌斯开启法师商店 · 阿拉斯塔「黄金钟铃」· 纳卡努深渊宝箱</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">4.8</span><span class="name">挖掘场 → 部族之心</span><span class="en">The Excavation / Heart of the Tribe</span><span class="lvl">怪 53</span></div>
+      <ul class="points"><li>本尼迪克图斯（首席使徒）→ 章节 Boss 塔瓦凯（血热部落）</li><li>黑雾弥漫线（迷雾 Delirium）在此解锁，终局玩法起点</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>本章收官无固定任务奖励（「跟随塔瓦凯」「乌托邦」均无奖励行）· 部族之心「会议厅」宝箱（可能有幸存者）· 本尼迪克图斯与章节首领塔瓦凯仅普通掉落</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 5 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第五章 · 奥瑞亚</h2>
+    <div class="range">Lv 54 – 63</div>
+    <div class="theme">城镇：The Hideaway（藏身处）· 章节首领：救世主 Lumerius · 地图装置在本章取得</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row1"><span class="num">5.1</span><span class="name">Oriath Harbour → Slums of Theopolis</span><span class="en">Oriath Harbour / Slums</span><span class="lvl">怪 54</span></div>
+      <ul class="points"><li>城区怪物密度高，先补生命与抗混沌</li><li>Ursea（贫民院长母）为区域 Boss；The Admiral 为稀有怪</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「寸步难行」卷钢胫甲（Reefsteel Greaves，iLv44；同组可选宽口靴 / 麻布鞋履 / 掩护战靴等）· The Fair Marylene / Thieves' Hollows / Hanging Yard 宝箱仅普通掉落 · Odyg 与 Ursea 无固定奖励</div>
+    </div>
+    <div class="card town">
+      <div class="row1"><span class="num">5.2</span><span class="name">The Hideaway（藏身处）</span><span class="en">The Hideaway</span><span class="lvl">章末 60</span></div>
+      <ul class="points"><li>第五章主城：接「深渊垂降」「特拉特斯角斗士」「欢愉与痛楚」</li><li>深渊垂降＝Mysterious Vial 永久增益；角斗士＝专精之书</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「肆虐菌潮」在此领奖：未切割技能宝石（14级，iLv58）· 支线「深渊垂降」神秘药瓶（Mysterious Vial）＝生命上限 +5%（永久）· 商店 / 制作台 / 宝石处理与传送点；城镇无战斗掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.3</span><span class="name">The Cisterns → Plaza of Patrons</span><span class="en">Cisterns / Plaza of Patrons</span><span class="lvl">怪 55</span></div>
+      <ul class="points"><li>亵渎巨像（Profane Colossus）需先激活 Reverent Fountain</li><li>走私者藏匿点、Gallery of Heroes 值得清</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「深渊垂降」神秘药瓶＝生命上限 +5%（永久）· 支线「特拉特斯角斗士」专精之书 · Rafe's Confession / Smugglers' Stashes 仅普通掉落 · 亵渎巨像与 The Vermin Lord 无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.4</span><span class="name">The Grand Arena / Den of Pleasure</span><span class="en">Grand Arena / Den of Pleasure</span><span class="lvl">怪 59</span></div>
+      <ul class="points"><li>竞技场 Boss Thrax（独眼巨人）为升级型首领，奖励好</li><li>「欢愉与痛楚」支线 → 5 枚 Rogues Marker（终局狩猎货币）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「欢愉与痛楚」赏金猎人印记（Rogues' Marker）×5 · 任务途中拾取专精之书 · A Survivor...? / Madam's Quarters / Beasts of the Arena 仅普通掉落 · Thrax 与 Armando 无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.5</span><span class="name">Eternal Pantheon → Hallowed Tombs → Blighted Crypt</span><span class="en">Pantheon / Tombs / Crypt</span><span class="lvl">怪 58</span></div>
+      <ul class="points"><li>法诺斯（奥莉亚末代信徒）＝本章中场 Boss</li><li>「肆虐菌潮」支线＝未切割技能宝石（<b>14 级</b>），必做</li><li>Blightmother / Heart of the Blight 为可选精英</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>支线「肆虐菌潮」未切割技能宝石（14级，iLv58）· 主线「墓底之血」与支线「The Rat Eater」无奖励行（只给 Forbidden Treasure 线索）· Notable Sarcophagus / Cemetery Block / Ring of Statues 仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.6</span><span class="name">Gardens of Cecilia → Fallen Estates</span><span class="en">Gardens / Fallen Estates</span><span class="lvl">怪 57</span></div>
+      <ul class="points"><li>食肉荆棘 + 根牙兽为高爆发近战组，注意被围</li><li>基塔瓦分支（Scion of Kitava）掉落好</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>两区域均无固定奖励（只是「欢愉与痛楚」路线经过点）· Hedge Maze / Wine Cellar / Unfinished Match / Overgrown Greenhouse 仅普通掉落 · 相邻支线 Boss Armando、Siro 无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.7</span><span class="name">Estate of the High Templar → The Undercroft</span><span class="en">High Templar Estate / Undercroft</span><span class="lvl">怪 58</span></div>
+      <ul class="points"><li>庄园宝库需先击败 Tirox 取钥匙（宝库本身无固定奖励）</li><li><b>Hidden Room 里的 Inert Map Device（地图装置）在此取得</b>＝通往异界的关键</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「永恒仆从」：击败 Tirox 取庄园钥匙 → 搜刮宝库（无固定奖励行）· <b>Hidden Room 内取得 Inert Map Device（地图装置）</b>· Gemling Apparatus / Exhibit of Wealth / Dominus 寝宫宝箱仅普通掉落 · The Undercroft 走私者藏匿点无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.8</span><span class="name">Cradle of the Nine → Procession Hall → Noble Terraces</span><span class="en">Cradle / Procession / Terraces</span><span class="lvl">怪 60</span></div>
+      <ul class="points"><li>Paulius（九神守护）→ Nero（乌托邦大祭司）→ Magnus（救世主之锤）三连 Boss</li><li>暮光会系怪：控制与召唤多，备解控</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>三区域所属主线步骤均无「奖励」行 · Oriana's Office 宝箱、Forgotten Tithings / Tolling Bells 背包仅普通掉落 · The Ceremony / Nero / The Order's Gavel 无固定奖励</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">5.9</span><span class="name">Square of the Saviour</span><span class="en">Square of the Saviour</span><span class="lvl">怪 60</span></div>
+      <ul class="points"><li>章节 Boss：Lumerius, Bringer of Utopia（多阶段 + 场地 AOE）</li><li>通关后接第六章梦域线</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「奥瑞亚围城」收尾步骤，wiki 无奖励行 · Twilight Bureaus 宝箱仅普通掉落 · 章节首领 Lumerius, the Saviour（60 级，混沌抗性 −20%）+ 暮光会军官</div>
+    </div>
+    <div class="card optional">
+      <div class="row1"><span class="num">5.10</span><span class="name">Enslavement Quarry / Heretical Temple / Twilight Watchtower</span><span class="en">Quarry / Temple / Watchtower</span><span class="lvl">怪 60</span></div>
+      <ul class="points"><li>隐藏首领：Kyros（破裂者）、Pruvius（不屈者）、Valen（屠宰者）</li><li>装备不够时在这里补一轮再推主线</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>主线「永恒仆从」：击败 Kyros 取神殿钥匙 → 搜刮宝库（无固定奖励）· 三个「征服者」区域 wiki 均无目标与奖励行，仅普通掉落 · Valen / Kyros / Pruvius 无固定奖励</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 6 ============ -->
+<section>
+  <div class="act-head">
+    <h2>第六章 · 梦域与巨兽</h2>
+    <div class="range">Lv 61 – 70</div>
+    <div class="theme">城镇：All That Remains → 金字塔避难所 · 最终首领：The Beast</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row1"><span class="num">6.1</span><span class="name">Corrupted Expanse</span><span class="en">Corrupted Expanse</span><span class="lvl">怪 61</span></div>
+      <ul class="points"><li>进入梦域前的最后一块普通区域，怪物等级跳升</li><li>Wicked Amalgam / Malformed Fleshmass 为肉墙型怪</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>使命「The Edge of Oblivion」第 2–13 步在此推进（wiki 任务奖励表无第 6 章条目）· 四条梦境入口由此解锁 · 区域页无兴趣点，仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">6.2</span><span class="name">Asala / Doryani / Tavakai 的梦境</span><span class="en">Asala's · Doryani's · Tavakai's Dream</span><span class="lvl">怪 61</span></div>
+      <ul class="points"><li>三条主线 Boss：艾萨拉（神化）· 多里亚尼（奇术造物）· 塔瓦凯（祖先之灵）</li><li>三条全通才解锁 Oriana's Dream</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>拯救任务（Sekhema / Thaumaturge / Chieftain）打开茧房后与获救者对话结算，wiki 无物品奖励行 · 兴趣点 Ivory Allegiance / Discarded Prototype / Jade Legacy · Kaladi（水祭司女）由 Serene Interloper 完成后出现</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">6.3</span><span class="name">Oriana's Dream → Domain of the Beast</span><span class="en">Oriana's Dream / Domain of the Beast</span><span class="lvl">怪 64</span></div>
+      <ul class="points"><li>Oriana（破碎者）为高爆发 Boss；教堂房为升级型首领</li><li>Domain 内 Essence（精华）点：留到高阶地图刷更划算</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>兴趣点 Church of the Fractured＝<b>2 点武器组天赋点</b> · Domain of the Beast 内有精华（Essence）点 · Oriana, the Fractured 与兽域首领仅普通掉落</div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="num">6.4</span><span class="name">Nexus of Nightmare</span><span class="en">Nexus of Nightmare</span><span class="lvl">怪 64</span></div>
+      <ul class="points"><li>最终 Boss <b>The Beast（巨兽）</b>：多阶段、场地分裂，务必管好药剂与解控</li><li>通关后进入异界（Atlas）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>使命第 20–25 步：击败 The Beast → 与多里亚尼交谈 → 解锁终局城镇金字塔避难所 · 兴趣点强化宝箱（Strongboxes）· 巨兽出现两次，仅普通掉落</div>
+    </div>
+    <div class="card town">
+      <div class="row1"><span class="num">6.5</span><span class="name">All That Remains → 金字塔避难所</span><span class="en">All That Remains / Ziggurat Refuge</span><span class="lvl">章末 65</span></div>
+      <ul class="points"><li>异界据点：第五章取得的地图装置在此开始运作</li><li>避难所内有前六章怪物模拟点（练 Boss 机制）</li></ul>
+      <div class="loot"><b>奖励 / 掉落：</b>两城镇 wiki 均无固定奖励：任务第 1 步在 All That Remains 与兜帽密师交谈 · 避难所（65 级）＝终局城镇 + 传送点，多里亚尼处提供装置调整与「净除腐化（Purify Corruption）」对话</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENDGAME ============ -->
+<section>
+  <div class="act-head">
+    <h2>异界（Atlas）· 终局刷图路线</h2>
+    <div class="range">Lv 70+</div>
+    <div class="theme">引路石阶级 → 地图装置 → 图谱天赋 → 终局首领</div>
+  </div>
+  <div class="grid">
+    <div class="card endgame">
+      <div class="row1"><span class="num">E.1</span><span class="name">异界入场 / 引路石与地图装置</span><span class="lvl">建议 70</span></div>
+      <ul class="points"><li>地图装置来自第五章；引路石（Waystone）决定阶级与词缀</li><li>1 阶引路石来自第三章任务，后续靠刷与合成升阶</li></ul>
+      <div class="loot"><b>掉落：</b>引路石升阶 · 地图底材 · 装置解锁</div>
+    </div>
+    <div class="card endgame">
+      <div class="row1"><span class="num">E.2</span><span class="name">阶级爬升（低阶 → 中阶）</span><span class="lvl">建议 70 – 85</span></div>
+      <ul class="points"><li>节奏：低阶快速推 → 拿工艺通货 → 回城升级装置与引路石</li><li>先把装备做出来（全抗 75%、生命 / 闪避达标）再冲高阶</li><li>优先跑带「驱灵仪式 / 远征 / 深渊 / 瓦尔灯塔」的地图</li></ul>
+      <div class="loot"><b>掉落：</b>高阶未切割宝石 · 精华 · 维金 · 传奇装备</div>
+    </div>
+    <div class="card endgame">
+      <div class="row1"><span class="num">E.3</span><span class="name">图谱（Atlas 天赋树）规划</span><span class="lvl">建议 80+</span></div>
+      <ul class="points"><li>先点地图掉落与地图装置节点，再点终局首领节点</li><li>迷雾（Delirium）与腐化区域是后期效率来源</li></ul>
+      <div class="loot"><b>掉落：</b>图谱点 · 终局首领入口解锁</div>
+    </div>
+    <div class="card endgame">
+      <div class="row1"><span class="num">E.4</span><span class="name">高阶地图与终局首领</span><span class="lvl">建议 85+</span></div>
+      <ul class="points"><li>终局首领战需专门配装（抗异常、减持续伤害、解控）</li><li>首杀给升华 / 天赋奖励与高级底材；具体首领名称以客户端为准</li></ul>
+      <div class="loot"><b>掉落：</b>终局传奇 · 升华 / 天赋奖励 · 高级工艺通货</div>
+    </div>
+    <div class="card endgame">
+      <div class="row1"><span class="num">E.5</span><span class="name">工艺与交易（长线）</span><span class="lvl">建议 90+</span></div>
+      <ul class="points"><li>第四章解锁交易所：开荒期靠卖多余传奇 / 通货回血</li><li>祛魔换碎片（塞尔维 / 罗格）＋熔炉工艺＝低成本毕业路径</li></ul>
+      <div class="loot"><b>掉落：</b>蜕变石 / 富豪石碎片 · 融合与腐化通货</div>
+    </div>
+  </div>
+</section>
+
+<div class="tips">
+  <h3>开荒通用要点（按优先级）</h3>
+  <ul>
+    <li>每章开头怪物等级会跳 4～8 级：进城先换一轮黄装再推主线。</li>
+    <li>免费点数优先项：灵魂之树；武器组天赋点 Boss（悬铃巨鸦 / 卡芭菈 / 威猛银拳 / 盲眼凶兽 / 白之雅玛 / 生命的奉献）；专精之书支线（丢失的鲁特琴、传统的重负、特拉特斯角斗士）。</li>
+    <li>永久增益别错过：蛇毒地窟三选一、烈焰之核（+10% 火抗）、正义女神药剂增幅、文身（力量 / 敏捷 / 智慧、先祖、辛格拉）。</li>
+    <li>升华试炼三处：第二章丝克玛试炼、第三章混沌试炼、第四章命运试炼；开荒期各做 1 次即可，刷点留到后期。</li>
+    <li>抗性下限：第一章末 ≥40%，第三章 ≥60%，第四章起全抗 75% 为及格线。</li>
+    <li>隐藏内容别强行：远征 / 深渊 / 迷雾（第四章后解锁）/ 驱灵仪式 遇到就跑，装备未成型时不硬刷。</li>
+    <li>机制提醒：怪物可被击晕（Stun）并触发护甲破坏，高爆发或组队时务必堆眩晕门槛。</li>
+  </ul>
+  <div class="src">
+    区域与等级数据参考：流亡2编年史（poe2db.tw）各章 Area 表 ——
+    <a href="https://poe2db.tw/cn/Act_1">第一章</a> ·
+    <a href="https://poe2db.tw/cn/Act_2">第二章</a> ·
+    <a href="https://poe2db.tw/cn/Act_3">第三章</a> ·
+    <a href="https://poe2db.tw/cn/Act_4">第四章</a> ·
+    <a href="https://poe2db.tw/cn/Act_5">第五章</a> ·
+    <a href="https://poe2db.tw/cn/Act_6">第六章</a>。
+    国服（腾讯代理）译名与部分内容存在版本差异，请以游戏内为准。
+  </div>
+</div>
+
+</body>
+</html>
